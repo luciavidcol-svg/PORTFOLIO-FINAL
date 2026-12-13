@@ -607,7 +607,6 @@ footer a:last-child{text-align:right}
       var img=document.createElement('img');
       img.decoding='async';img.loading='lazy';img.alt=pick(it.cap,l)||el.title.textContent;
       img.onload=function(){head.hidden=false;};
-      img.onerror=function(){f.remove();};
       img.src=it.src;
       f.appendChild(img);
       var c=pick(it.cap,l);
