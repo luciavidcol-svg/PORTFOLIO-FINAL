@@ -605,7 +605,7 @@ footer a:last-child{text-align:right}
     (d.images||[]).forEach(function(it){
       var f=document.createElement('figure');
       var img=document.createElement('img');
-      img.decoding='async';img.loading='lazy';img.alt=pick(it.cap,l)||el.title.textContent;
+      img.decoding='async';img.alt=pick(it.cap,l)||el.title.textContent;
       img.onload=function(){head.hidden=false;};
       img.src=it.src;
       f.appendChild(img);
