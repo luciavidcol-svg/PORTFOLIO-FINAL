@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucía Vidal Colmenero — Portfolio</title>
+<meta name="description" content="Portfolio de Lucía Vidal Colmenero, estudiante de Diseño de Producto en Elisava.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dedDD8;
+  --ink:#222320;
+  --soft:rgba(34,35,32,.55);
+  --hair:rgba(34,35,32,.28);
+  --m:3.5vw;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --fs-body:max(11px,.36vw);
+  --fs-mono:max(9px,.27vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+.mono{font-family:var(--mono);font-size:var(--fs-mono);text-transform:uppercase;letter-spacing:.04em;line-height:1.5}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;height:max(26px,1.08vw);padding:0 var(--m);background:var(--bg);border-bottom:1px solid var(--hair)}
+.top nav{display:flex;gap:1.6vw;align-items:center}
+.top nav a,.top nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.02em;text-transform:none}
+.top nav a:hover{text-decoration:underline}
+.lang{display:flex;gap:.35vw;align-items:center}
+.lang button{opacity:.6}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.lang i{font-style:normal;opacity:.4;font-family:var(--mono);font-size:var(--fs-mono)}
+
+main{padding:0 var(--m)}
+
+/* hero */
+.hero{position:relative;height:38.6vw;min-height:420px;margin-top:max(26px,1.08vw)}
+.hero .l1{position:absolute;left:0;top:12%}
+.hero h1{position:absolute;left:0;bottom:37%;font-weight:700;font-size:3.5vw;line-height:.88;letter-spacing:-.06em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:1px var(--ink);font-weight:400}
+.hero .tag{position:absolute;left:0;bottom:2%;max-width:11vw;font-size:var(--fs-body);line-height:1.25}
+.hero .arrow{position:absolute;left:50%;bottom:8.5%;font-family:var(--mono);font-size:var(--fs-mono)}
+.hero .range{position:absolute;right:0;bottom:8.5%;text-align:right}
+
+/* sections */
+.bar{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:.35vw}
+.bar.thin{border-top-color:var(--hair)}
+.sec{margin-top:0}
+
+/* projects */
+.rows{margin-top:1.4vw}
+.row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:6.2vw}
+.row:first-child{margin-top:1.2vw}
+.p{display:block}
+.p .meta{display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding:.3vw 0 .5vw}
+.p .meta b{font-weight:400}
+.p .ph{overflow:hidden;background:rgba(34,35,32,.06)}
+.p .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.p:hover .ph img{transform:scale(1.015)}
+.p h3{margin-top:.35vw;font-weight:400;font-size:1.2vw;line-height:1.05;letter-spacing:-.05em;text-transform:uppercase}
+.p .sub{margin-top:.3vw;color:var(--soft)}
+.w40{width:40.4%}
+.w49{width:48.9%}
+.w83{width:83%;margin-left:8.5%}
+.off{margin-top:7.4vw}
+.ml{margin-left:8.5%}
+
+
+/* ---- ventana de proyecto ---- */
+.p{cursor:pointer}
+.p .meta span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.p:hover .meta span,.p:focus-visible .meta span{transform:rotate(90deg)}
+dialog#pv{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+dialog#pv::backdrop{background:var(--bg)}
+#pv .pv-wrap{height:100%;display:flex;flex-direction:column}
+#pv .pv-top{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;height:46px;padding:0 var(--m);border-bottom:1px solid var(--hair)}
+#pv .pv-top button{font:inherit;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);background:none;border:0;cursor:pointer;padding:8px 0}
+#pv .pv-top button:hover{text-decoration:underline;text-underline-offset:4px}
+#pv .pv-nav{display:flex;gap:22px;align-items:center}
+#pv .pv-count{font-family:var(--mono);font-size:11px;color:var(--soft)}
+#pv .pv-scroll{flex:1;overflow:auto;padding:0 var(--m) 70px;display:grid;grid-template-columns:minmax(260px,26%) 1fr;gap:4vw;align-items:start}
+#pv .pv-info{position:sticky;top:0;padding-top:34px}
+#pv .pv-meta{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+#pv h2{margin-top:18px;font-weight:700;font-size:clamp(30px,3.06vw,64px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase}
+#pv .pv-sub{margin-top:10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+#pv .pv-desc{margin-top:26px;max-width:34em;font-size:clamp(14px,1vw,17px);line-height:1.55}
+#pv .pv-desc p+p{margin-top:.8em}
+#pv .pv-gal{padding-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+#pv .pv-gh{grid-column:1/-1;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-top:1px solid var(--ink);padding-top:8px}
+#pv .pv-gal figure.pv-main{grid-column:1/-1}
+#pv .pv-gal figure.pv-first{grid-column:1/-1}
+#pv .pv-gal img{width:100%;height:auto;background:rgba(34,35,32,.06)}
+#pv .pv-gal figcaption{margin-top:6px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+@media (max-width:820px){
+  #pv .pv-scroll{display:block;padding-bottom:50px}
+  #pv .pv-info{position:static;padding-top:24px}
+  #pv .pv-gal{grid-template-columns:1fr;gap:18px;padding-top:28px}
+  #pv .pv-nav{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){.p .meta span{transition:none}}
+
+/* workshop */
+.workshop{margin-top:4vw}
+.workshop h2,.contact h2{font-weight:700;font-size:3.06vw;line-height:.95;letter-spacing:-.06em;margin-top:1.8vw}
+.workshop .lead{max-width:13vw;margin-top:.8vw}
+.gal{margin-top:1.4vw}
+.gal .r{display:flex;justify-content:space-between;align-items:flex-start;margin-top:2.2vw}
+.gal .r:first-child{margin-top:0}
+.gal figure{width:31.9%}
+.gal figure.w2{width:31.9%}
+.gal figcaption{margin-top:.25vw;color:var(--soft)}
+.gal .d1{margin-top:5.1vw}.gal .d2{margin-top:2vw}.gal .d3{margin-top:5vw}.gal .d4{margin-top:4vw}
+
+/* about */
+.about{margin-top:5.5vw}
+.ab{display:flex;margin-top:1.4vw;align-items:flex-start}
+.ab figure{width:34.8%}
+.ab figcaption{margin-top:.3vw;color:var(--soft)}
+.ab .txt{margin-left:11.9%;width:50%;padding-top:.7vw}
+.ab h2{font-weight:400;font-size:1.7vw;line-height:.95;letter-spacing:-.05em}
+.ab .col{max-width:12.4vw}
+.ab p{margin-top:.55vw;line-height:1.5;color:#2d2e2b}
+.ab .col p:first-of-type{margin-top:.8vw}
+.ab hr{border:0;border-top:1px solid var(--hair);margin:.9vw 0 .45vw;width:calc(100% + 40vw);max-width:48.5vw}
+.ab h4{font-weight:700;font-size:var(--fs-body);margin-bottom:.25vw}
+.ab ul{padding-left:.9vw;line-height:1.55}
+
+/* contact */
+.contact{margin-top:5.5vw}
+.contact .lead{max-width:11.5vw;margin-top:.7vw}
+.links{margin-top:1.2vw;border-top:1px solid var(--hair)}
+.links a{display:grid;grid-template-columns:1.1vw 1fr 22vw 1fr;align-items:center;border-bottom:1px solid var(--hair);height:1.85vw;min-height:30px}
+.links a .n{color:var(--soft)}
+.links a .nm{font-size:1.05vw;letter-spacing:-.04em}
+.links a .v{color:var(--soft)}
+.links a .ar{text-align:right}
+.links a:hover .nm{text-decoration:underline;text-underline-offset:.3vw}
+footer{margin-top:1.6vw;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--hair);padding:.55vw var(--m) .6vw;margin-left:calc(var(--m) * -1);margin-right:calc(var(--m) * -1)}
+footer a:nth-child(2){text-align:center}
+footer a:last-child{text-align:right}
+
+/* mobile */
+@media (max-width:820px){
+  :root{--m:18px;--fs-body:13px;--fs-mono:10px}
+  .top nav{gap:12px}.top nav a.hide-m{display:none}
+  .hero{height:auto;min-height:0;padding:46px 0 24px;display:flex;flex-direction:column;gap:28px}
+  .hero .l1,.hero h1,.hero .tag,.hero .arrow,.hero .range{position:static;max-width:none;text-align:left}
+  .hero h1{font-size:22vw;margin:30px 0 20px}
+  .hero .arrow{display:none}
+  .row{display:block;margin-top:44px}
+  .p,.w40,.w49,.w83{width:100%;margin-left:0}
+  .off,.ml{margin-top:44px;margin-left:0}
+  .p .meta{padding:6px 0 8px}
+  .p h3{font-size:26px;margin-top:8px}
+  .workshop h2,.contact h2{font-size:15vw;margin-top:22px}
+  .workshop .lead,.contact .lead{max-width:none}
+  .gal .r{display:block;margin-top:0}
+  .gal figure,.gal figure.w2{width:100%;margin:22px 0 0!important}
+  .ab{display:block}
+  .ab figure{width:100%}
+  .ab .txt{margin:24px 0 0;width:100%}
+  .ab h2{font-size:34px}
+  .ab .col{max-width:none}
+  .ab hr{width:100%;max-width:none}
+  .links a{grid-template-columns:28px 1fr 28px;height:auto;min-height:56px;padding:6px 0}
+  .links a .v{grid-column:2;grid-row:2;font-size:12px}
+  .links a .ar{grid-column:3;grid-row:1}
+  .links a .nm{font-size:24px}
+  footer{padding:12px var(--m)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.p .ph img{transition:none}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <span class="mono">CTF / 2024—26</span>
+  <nav>
+    <a class="mono" href="#projects" data-i18n="nav_projects">Proyectos [07]</a>
+    <a class="mono" href="#workshop" data-i18n="nav_workshop">Trabajo manual ↗</a>
+    <a class="mono" href="#about" data-i18n="nav_about">Sobre mi ↗</a>
+    <a class="mono" href="#contact" data-i18n="nav_contact">Contáctame ↗</a>
+    <span class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-lang="ca" aria-pressed="true">CA</button><i>/</i>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button><i>/</i>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Inici">
+    <p class="mono l1"><span data-i18n="h_l1">Portfolio / Elisava</span><br><span data-i18n="h_l2">diseño de producto — 2024–2026</span></p>
+    <h1><span>lucia</span><span class="o">vidal</span><span>colmenero</span></h1>
+    <p class="tag" data-i18n="h_tag">Una recopilación de proyectos de diseño de producto que exploran la forma, los materiales y la búsqueda de soluciones a diferentes necesidades.</p>
+    <span class="arrow" aria-hidden="true">↘</span>
+    <p class="mono range"><span>[01–07]</span><br><span data-i18n="h_range">índice de proyectos</span></p>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="bar mono"><span data-i18n="s1">01 / Índice de proyectos</span><span>2024—2026</span></div>
+    <div class="rows">
+      <div class="row">
+        <a class="p w49" id="project-1" href="#project-1">
+          <div class="meta mono"><b>[01] / 2025</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p1.png" alt="Mesa revistero con tubo metálico y mandarinas" loading="lazy"></div>
+          <h3>tramunt</h3><p class="sub mono" data-i18n="p1">Fundamentos del diseño de productos</p>
+        </a>
+        <a class="p w40 off" id="project-2" href="#project-2">
+          <div class="meta mono"><b>[02] / 2026</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p2.png" alt="Brazo al sol sosteniendo un melocotón" loading="lazy"></div>
+          <h3>soley</h3><p class="sub mono" data-i18n="p2">Proyecto I</p>
+        </a>
+      </div>
+      <div class="row">
+        <a class="p w83" id="project-3" href="#project-3">
+          <div class="meta mono"><b>[03] / 2026</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p3.png" alt="Jarrones de botella de plástico con flores" loading="lazy"></div>
+          <h3>del residuo al objeto</h3><p class="sub mono" data-i18n="p3">identidad personal</p>
+        </a>
+      </div>
+      <div class="row">
+        <a class="p w40" id="project-4" href="#project-4">
+          <div class="meta mono"><b>[04] / 2024</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p4.webp" alt="Maqueta de árboles de madera con copa verde" loading="lazy"></div>
+          <h3>branc</h3><p class="sub mono" data-i18n="p4">proyecto transversal</p>
+        </a>
+        <a class="p w40 off" id="project-5" href="#project-5">
+          <div class="meta mono"><b>[05] / 2026</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p5.png" alt="Piezas en forma de pirámide de papel reciclado a terracota" loading="lazy"></div>
+          <h3>materia</h3><p class="sub mono" data-i18n="p5">procesos industriales y fabricación digital</p>
+        </a>
+      </div>
+      <div class="row">
+        <a class="p w40 ml" id="project-6" href="#project-6">
+          <div class="meta mono"><b>[06] / 2024</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p6.jpg" alt="Silla de contrachapado con cojín" loading="lazy"></div>
+          <h3>nani</h3><p class="sub mono" data-i18n="p6">producto i</p>
+        </a>
+        <a class="p w40 off" id="project-7" href="#project-7">
+          <div class="meta mono"><b>[07] / 2026</b><span aria-hidden="true">+</span></div>
+          <div class="ph"><img src="img/p7.png" alt="Trofeos Catalunya Impacta 2026" loading="lazy"></div>
+          <h3>trofeo catalunya impacta</h3><p class="sub mono" data-i18n="p7">procesos industriales y fabricación digital</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop" id="workshop">
+    <div class="bar mono"><span data-i18n="s2">02 / trabajo manual</span><span>CTF</span></div>
+    <h2 data-i18n="w_h">Trabajo manual</h2>
+    <p class="lead" data-i18n="w_p">Me gusta explorar y experimentar con las manos, descubrir nuevos materiales y aprender a utilizar diferentes herramientas y procesos de fabricación. Me motiva especialmente la parte práctica del diseño, dar forma a las ideas y ver cómo se convierten en objetos reales a través de la experimentación.</p>
+    <div class="gal">
+      <div class="r">
+        <figure><img src="img/taller1.jpg" alt="Treballant amb la fresadora al taller" loading="lazy"><figcaption class="mono">01</figcaption></figure>
+        <figure class="d1"><img src="img/taller2.jpg" alt="Soldant amb màscara i davantal" loading="lazy"><figcaption class="mono">02</figcaption></figure>
+        <figure class="d2"><img src="img/taller3.jpg" alt="Treballant la fusta amb gúbia i cargol de banc" loading="lazy"><figcaption class="mono">03</figcaption></figure>
+      </div>
+      <div class="r" style="padding:0 8.5%">
+        <figure><img src="img/taller4.jpg" alt="Modelant muntures amb una pistola de calor" loading="lazy"><figcaption class="mono">04</figcaption></figure>
+        <figure class="d3"><img src="img/taller5.jpg" alt="Tallant fusta amb una serra de tronçar" loading="lazy"><figcaption class="mono">05</figcaption></figure>
+      </div>
+      <div class="r">
+        <figure style="width:57.4%"><img src="img/taller6.jpg" alt="Serrant una planxa de contraplacat amb una serra de calar" loading="lazy"><figcaption class="mono">06</figcaption></figure>
+        <figure class="d4"><img src="img/taller7.jpg" alt="Fotografiant unes ulleres sobre un fons blanc" loading="lazy"><figcaption class="mono">07</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="bar mono"><span data-i18n="s3">03 / Sobre mi</span><span>CTF</span></div>
+    <div class="ab">
+      <figure>
+        <img src="img/retrat.jpg" alt="Retrat de Lucia Vidal Colmenero" loading="lazy">
+        <figcaption class="mono" data-i18n="ph">Retrato / CTF</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="col">
+          <h2>Lucia Vidal Colmenero</h2>
+          <p data-i18n="a1">Hola, soy Lucía Vidal Colmenero, estudiante de Diseño de Producto en la Universidad Elisava.<br>Entiendo el diseño como una herramienta para observar, cuestionar y transformar nuestro entorno. Me interesa especialmente su dimensión humana y social, así como explorar nuevas posibilidades a través de la investigación, la creatividad y la experimentación. Busco desarrollar soluciones funcionales que respondan a necesidades reales y aporten valor.<br>Disfruto del trabajo manual y de la experimentación con materiales, combinando técnicas artesanales y herramientas digitales para dar forma a las ideas y materializarlas. Me interesa especialmente el diseño sostenible y la búsqueda de nuevas maneras de hacer, apostando por soluciones honestas y responsables.<br>Quiero seguir aprendiendo y desarrollándome en proyectos donde la creatividad y el rigor técnico vayan de la mano, contribuyendo a generar un impacto positivo en las personas y en el entorno.</p>
+        </div>
+        <hr>
+        <h4 data-i18n="tools">Eines digitals</h4>
+        <ul><li>AutoCAD</li><li>Fusion</li><li>Rhino</li><li>Blender</li><li>InDesign</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="bar mono"><span data-i18n="s4">04 / Contacto</span><span>CTF</span></div>
+    <h2 data-i18n="c_h">Contáctame</h2>
+    <p class="lead" data-i18n="c_p">Oberta a nous projectes, col·laboracions i oportunitats professionals.</p>
+    <div class="links">
+      <a href="mailto:luciavidcol@gmail.com"><span class="n mono">01</span><span class="nm">Gmail</span><span class="v">luciavidcol@gmail.com</span><span class="ar mono">↗</span></a>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Lucia%20Vidal%20Colmenero" target="_blank" rel="noopener"><span class="n mono">02</span><span class="nm">LinkedIn</span><span class="v">Lucia Vidal Colmenero</span><span class="ar mono">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>© lucia vidal colmenero</span>
+  <a href="#top" data-i18n="f_home">Inici ↑</a>
+  <a href="#top" data-i18n="f_up">Amunt ↑</a>
+</footer>
+
+
+<dialog id="pv" aria-labelledby="pv-title">
+  <div class="pv-wrap">
+    <div class="pv-top">
+      <div class="pv-nav">
+        <button type="button" id="pv-prev"></button>
+        <span class="pv-count" id="pv-count"></span>
+        <button type="button" id="pv-next"></button>
+      </div>
+      <button type="button" id="pv-close"></button>
+    </div>
+    <div class="pv-scroll" id="pv-scroll">
+      <div class="pv-info">
+        <p class="pv-meta" id="pv-meta"></p>
+        <h2 id="pv-title"></h2>
+        <p class="pv-sub" id="pv-sub"></p>
+        <div class="pv-desc" id="pv-desc"></div>
+      </div>
+      <div class="pv-gal" id="pv-gal"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var T={
+    ca:{nav_projects:"Proyectos [07]",nav_workshop:"Trabajo manual ↗",nav_about:"Sobre mi ↗",nav_contact:"Contáctame ↗",
+      h_l1:"Portfolio / Elisava",h_l2:"diseño de producto — 2024–2026",
+      h_tag:"Una recopilación de proyectos de diseño de producto que exploran la forma, los materiales y la búsqueda de soluciones a diferentes necesidades.",h_range:"índice de proyectos",
+      s1:"01 / Índice de proyectos",s2:"02 / trabajo manual",s3:"03 / Sobre mi",s4:"04 / Contacto",
+      p1:"Fundamentos del diseño de productos",p2:"Proyecto I",p3:"identidad personal",p5:"procesos industriales y fabricación digital",p6:"producto i",p7:"procesos industriales y fabricación digital",
+      w_h:"Trabajo manual",w_p:"Me gusta explorar y experimentar con las manos, descubrir nuevos materiales y aprender a utilizar diferentes herramientas y procesos de fabricación. Me motiva especialmente la parte práctica del diseño, dar forma a las ideas y ver cómo se convierten en objetos reales a través de la experimentación.",
+      ph:"Retrato / CTF",tools:"Eines digitals",c_h:"Contáctame",c_p:"Oberta a nous projectes, col·laboracions i oportunitats professionals.",f_home:"Inici ↑",f_up:"Amunt ↑",
+      p4:"proyecto transversal"},
+    es:{nav_projects:"Proyectos [07]",nav_workshop:"Trabajo manual ↗",nav_about:"Sobre mí ↗",nav_contact:"Contáctame ↗",
+      h_l1:"Portfolio / Elisava",h_l2:"diseño de producto — 2024–2026",
+      h_tag:"Una recopilación de proyectos de diseño de producto que exploran la forma, los materiales y la búsqueda de soluciones a diferentes necesidades.",h_range:"índice de proyectos",
+      s1:"01 / Índice de proyectos",s2:"02 / trabajo manual",s3:"03 / Sobre mí",s4:"04 / Contacto",
+      p1:"Fundamentos del diseño de productos",p2:"Proyecto I",p3:"identidad personal",p5:"procesos industriales y fabricación digital",p6:"producto i",p7:"procesos industriales y fabricación digital",
+      w_h:"Trabajo manual",w_p:"Me gusta explorar y experimentar con las manos, descubrir nuevos materiales y aprender a utilizar diferentes herramientas y procesos de fabricación. Me motiva especialmente la parte práctica del diseño, dar forma a las ideas y ver cómo se convierten en objetos reales a través de la experimentación.",
+      ph:"Retrato / CTF",tools:"Herramientas digitales",c_h:"Contáctame",c_p:"Abierta a nuevos proyectos, colaboraciones y oportunidades profesionales.",f_home:"Inicio ↑",f_up:"Arriba ↑",
+      p4:"proyecto transversal"},
+    en:{nav_projects:"Projects [07]",nav_workshop:"Hands-on work ↗",nav_about:"About me ↗",nav_contact:"Contact ↗",
+      h_l1:"Portfolio / Elisava",h_l2:"Product design — 2024–2026",
+      h_tag:"A collection of product design projects exploring form, materials and the search for solutions to different needs.",h_range:"Project index",
+      s1:"01 / Project index",s2:"02 / hands-on work",s3:"03 / About me",s4:"04 / Contact",
+      p1:"Foundations of product design",p2:"Project I",p3:"Personal identity",p5:"Industrial processes and digital fabrication",p6:"Product I",p7:"Industrial processes and digital fabrication",
+      w_h:"Hands-on work",w_p:"I like exploring and experimenting with my hands, discovering new materials and learning to use different tools and manufacturing processes. I'm especially motivated by the practical side of design: shaping ideas and seeing them become real objects through experimentation.",
+      ph:"Portrait / CTF",tools:"Digital tools",c_h:"Get in touch.",c_p:"Open to new projects, collaborations and professional opportunities.",f_home:"Top ↑",f_up:"Back up ↑",
+      p4:"Cross-disciplinary project"}
+  };
+  var A={
+    es:{a1:"Hola, soy Lucía Vidal Colmenero, estudiante de Diseño de Producto en la Universidad Elisava.<br>Entiendo el diseño como una herramienta para observar, cuestionar y transformar nuestro entorno. Me interesa especialmente su dimensión humana y social, así como explorar nuevas posibilidades a través de la investigación, la creatividad y la experimentación. Busco desarrollar soluciones funcionales que respondan a necesidades reales y aporten valor.<br>Disfruto del trabajo manual y de la experimentación con materiales, combinando técnicas artesanales y herramientas digitales para dar forma a las ideas y materializarlas. Me interesa especialmente el diseño sostenible y la búsqueda de nuevas maneras de hacer, apostando por soluciones honestas y responsables.<br>Quiero seguir aprendiendo y desarrollándome en proyectos donde la creatividad y el rigor técnico vayan de la mano, contribuyendo a generar un impacto positivo en las personas y en el entorno."},
+    en:{a1:"Hi, I'm Lucía Vidal Colmenero, a Product Design student at Elisava University.<br>I see design as a tool to observe, question and transform our surroundings. I'm especially interested in its human and social dimension, and in exploring new possibilities through research, creativity and experimentation. I aim to develop functional solutions that answer real needs and add value.<br>I enjoy hands-on work and experimenting with materials, combining craft techniques and digital tools to shape ideas and make them real. I'm especially interested in sustainable design and in finding new ways of making, favouring honest and responsible solutions.<br>I want to keep learning and growing in projects where creativity and technical rigour go hand in hand, helping to create a positive impact on people and the environment."}
+  };
+  var CA_A={a1:document.querySelector('[data-i18n="a1"]').innerHTML};
+  function set(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(T[l][k]!==undefined){el.textContent=T[l][k];}
+      else if(l==='ca'&&CA_A[k]){el.innerHTML=CA_A[k];}
+      else if(A[l]&&A[l][k]){el.innerHTML=A[l][k];}
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    try{localStorage.setItem('ctf-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
+  var saved=null;try{saved=localStorage.getItem('ctf-lang');}catch(e){}
+  if(saved&&T[saved]&&saved!=='ca')set(saved);
+})();
+</script>
+
+
+
+
+<script>
+/* ============================================================
+   VENTANA DE PROYECTO  ·  aquí editas descripciones e imágenes
+   ------------------------------------------------------------
+   Para cada proyecto (en el mismo orden que en la página):
+   - desc:   descripción breve en ca / es / en (si falta un idioma,
+             se usa el castellano). Separa párrafos con una línea en
+             blanco dentro del texto (usa \n\n).
+   - images: imágenes complementarias (proceso, prototipos...).
+             Cada línea es {src:"ruta", cap:"pie de foto"}.
+             Para cambiar el pie por idioma usa  cap:{ca:"",es:"",en:""}.
+             Puedes añadir o borrar líneas. Si un archivo no existe,
+             esa imagen simplemente no se muestra.
+   ============================================================ */
+(function(){
+  var PROJECTS=[
+    { /* 1 · tramunt */
+      desc:{
+        es:"Escribe aquí una descripción breve de este proyecto: qué es, qué problema resuelve y qué materiales y procesos has usado.",
+        ca:"Escriu aquí una descripció breu d'aquest projecte: què és, quin problema resol i quins materials i processos has fet servir.",
+        en:"Write a short description of this project here: what it is, what problem it solves and which materials and processes you used."},
+      images:[
+        {src:"img/proceso/p1-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p1-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p1-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p1-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 2 · soley */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p2-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p2-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p2-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p2-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 3 · del residuo al objeto */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p3-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p3-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p3-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p3-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 4 · branc */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p4-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p4-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p4-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p4-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 5 · materia */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p5-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p5-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p5-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p5-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 6 · nani */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p6-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p6-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p6-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p6-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]},
+    { /* 7 · trofeo catalunya impacta */
+      desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
+      images:[
+        {src:"img/proceso/p7-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/p7-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
+        {src:"img/proceso/p7-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
+        {src:"img/proceso/p7-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
+      ]}
+  ];
+  var UI={
+    ca:{prev:"← Anterior",next:"Següent →",close:"Tancar ×",gal:"Procés i prototipatge"},
+    es:{prev:"← Anterior",next:"Siguiente →",close:"Cerrar ×",gal:"Proceso y prototipado"},
+    en:{prev:"← Previous",next:"Next →",close:"Close ×",gal:"Process and prototyping"}
+  };
+
+  var dlg=document.getElementById('pv');
+  if(!dlg)return;
+  var cards=[].slice.call(document.querySelectorAll('#projects a.p'));
+  var el={meta:document.getElementById('pv-meta'),title:document.getElementById('pv-title'),sub:document.getElementById('pv-sub'),
+          desc:document.getElementById('pv-desc'),gal:document.getElementById('pv-gal'),scroll:document.getElementById('pv-scroll'),
+          prev:document.getElementById('pv-prev'),next:document.getElementById('pv-next'),count:document.getElementById('pv-count'),close:document.getElementById('pv-close')};
+  var current=-1,lastFocus=null;
+
+  function lang(){var l=document.documentElement.lang;return UI[l]?l:'es';}
+  function pick(o,l){if(!o)return'';if(typeof o==='string')return o;return o[l]||o.es||o.ca||o.en||'';}
+  function pad(n){return(n<10?'0':'')+n;}
+
+  function render(i){
+    var l=lang(),card=cards[i],d=PROJECTS[i]||{desc:'',images:[]};
+    current=i;
+    el.meta.textContent=card.querySelector('.meta b').textContent;
+    el.title.textContent=card.querySelector('h3').textContent;
+    el.sub.textContent=card.querySelector('.sub').textContent;
+    el.desc.innerHTML='';
+    pick(d.desc,l).split(/\n\s*\n/).forEach(function(t){if(!t.trim())return;var p=document.createElement('p');p.textContent=t.trim();el.desc.appendChild(p);});
+    el.prev.textContent=UI[l].prev;el.next.textContent=UI[l].next;el.close.textContent=UI[l].close;
+    el.count.textContent=pad(i+1)+' / '+pad(cards.length);
+
+    /* galería: primero la foto principal, luego las de proceso */
+    el.gal.innerHTML='';
+    var main=card.querySelector('.ph img');
+    if(main){
+      var fm=document.createElement('figure');fm.className='pv-main';
+      var im=document.createElement('img');im.src=main.getAttribute('src');im.alt=main.alt;fm.appendChild(im);
+      el.gal.appendChild(fm);
+    }
+    var head=document.createElement('p');head.className='pv-gh';head.textContent=UI[l].gal;head.hidden=true;el.gal.appendChild(head);
+    var pending=(d.images||[]).length,shown=0;
+    (d.images||[]).forEach(function(it){
+      var f=document.createElement('figure');
+      var img=document.createElement('img');
+      img.decoding='async';img.loading='lazy';img.alt=pick(it.cap,l)||el.title.textContent;
+      img.onload=function(){shown++;head.hidden=false;};
+      img.onerror=function(){f.remove();};
+      img.src=it.src;
+      f.appendChild(img);
+      var c=pick(it.cap,l);
+      if(c){var fc=document.createElement('figcaption');fc.textContent=c;f.appendChild(fc);}
+      el.gal.appendChild(f);
+    });
+    el.scroll.scrollTop=0;
+  }
+
+  function openAt(i,push){
+    lastFocus=document.activeElement;
+    render(i);
+    if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden';}
+    var h='#project-'+(i+1);
+    if(push){history.pushState({pv:i},'',h);}else if(location.hash!==h){history.replaceState(history.state,'',h);}
+  }
+  function closeUI(){
+    if(dlg.open)dlg.close();
+    document.documentElement.style.overflow='';
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
+  }
+  function requestClose(){
+    if(history.state&&history.state.pv!==undefined){history.back();}
+    else{closeUI();if(/^#project-\d$/.test(location.hash))history.replaceState(null,'','#projects');}
+  }
+  function go(d){var n=(current+d+cards.length)%cards.length;openAt(n,false);}
+
+  cards.forEach(function(c,i){c.addEventListener('click',function(e){e.preventDefault();openAt(i,true);});});
+  el.prev.addEventListener('click',function(){go(-1);});
+  el.next.addEventListener('click',function(){go(1);});
+  el.close.addEventListener('click',requestClose);
+  dlg.addEventListener('cancel',function(e){e.preventDefault();requestClose();});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
+  });
+  window.addEventListener('popstate',function(){
+    var m=/^#project-(\d)$/.exec(location.hash);
+    if(m&&cards[+m[1]-1]){render(+m[1]-1);if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden';}}
+    else closeUI();
+  });
+  var m0=/^#project-(\d)$/.exec(location.hash);
+  if(m0&&cards[+m0[1]-1])openAt(+m0[1]-1,false);
+})();
+</script>
+</body>
+</html>
