@@ -58,9 +58,11 @@ main{padding:0 var(--m)}
 .rows{margin-top:1.4vw}
 .row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:6.2vw}
 .row:first-child{margin-top:1.2vw}
-.p{display:block}
+.p{display:block;cursor:pointer}
 .p .meta{display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding:.3vw 0 .5vw}
 .p .meta b{font-weight:400}
+.p .meta span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.p:hover .meta span,.p:focus-visible .meta span{transform:rotate(90deg)}
 .p .ph{overflow:hidden;background:rgba(34,35,32,.06)}
 .p .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .p:hover .ph img{transform:scale(1.015)}
@@ -72,11 +74,7 @@ main{padding:0 var(--m)}
 .off{margin-top:7.4vw}
 .ml{margin-left:8.5%}
 
-
-/* ---- ventana de proyecto ---- */
-.p{cursor:pointer}
-.p .meta span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.p:hover .meta span,.p:focus-visible .meta span{transform:rotate(90deg)}
+/* ventana de proyecto y taller */
 dialog#pv{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);font-family:var(--sans)}
 dialog#pv::backdrop{background:var(--bg)}
 #pv .pv-wrap{height:100%;display:flex;flex-direction:column}
@@ -113,7 +111,9 @@ dialog#pv::backdrop{background:var(--bg)}
 .gal{margin-top:1.4vw}
 .gal .r{display:flex;justify-content:space-between;align-items:flex-start;margin-top:2.2vw}
 .gal .r:first-child{margin-top:0}
-.gal figure{width:31.9%}
+.gal figure{width:31.9%;cursor:pointer}
+.gal figure img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.015)}
 .gal figure.w2{width:31.9%}
 .gal figcaption{margin-top:.25vw;color:var(--soft)}
 .gal .d1{margin-top:5.1vw}.gal .d2{margin-top:2vw}.gal .d3{margin-top:5vw}.gal .d4{margin-top:4vw}
@@ -175,7 +175,7 @@ footer a:last-child{text-align:right}
   .links a .nm{font-size:24px}
   footer{padding:12px var(--m)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.p .ph img{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.p .ph img,.gal figure img{transition:none}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 </head>
@@ -311,7 +311,6 @@ footer a:last-child{text-align:right}
   <a href="#top" data-i18n="f_up">Amunt ↑</a>
 </footer>
 
-
 <dialog id="pv" aria-labelledby="pv-title">
   <div class="pv-wrap">
     <div class="pv-top">
@@ -384,85 +383,173 @@ footer a:last-child{text-align:right}
 })();
 </script>
 
-
-
-
 <script>
-/* ============================================================
-   VENTANA DE PROYECTO  ·  aquí editas descripciones e imágenes
-   ------------------------------------------------------------
-   Para cada proyecto (en el mismo orden que en la página):
-   - desc:   descripción breve en ca / es / en (si falta un idioma,
-             se usa el castellano). Separa párrafos con una línea en
-             blanco dentro del texto (usa \n\n).
-   - images: imágenes complementarias (proceso, prototipos...).
-             Cada línea es {src:"ruta", cap:"pie de foto"}.
-             Para cambiar el pie por idioma usa  cap:{ca:"",es:"",en:""}.
-             Puedes añadir o borrar líneas. Si un archivo no existe,
-             esa imagen simplemente no se muestra.
-   ============================================================ */
 (function(){
   var PROJECTS=[
-    { /* 1 · tramunt */
+    {
       desc:{
         es:"Escribe aquí una descripción breve de este proyecto: qué es, qué problema resuelve y qué materiales y procesos has usado.",
         ca:"Escriu aquí una descripció breu d'aquest projecte: què és, quin problema resol i quins materials i processos has fet servir.",
-        en:"Write a short description of this project here: what it is, what problem it solves and which materials and processes you used."},
+        en:"Write a short description of this project here: what it is, what problem it solves and which materials and processes you used."
+      },
       images:[
         {src:"img/proceso/p1-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p1-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p1-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p1-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 2 · soley */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p2-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p2-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p2-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p2-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 3 · del residuo al objeto */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p3-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p3-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p3-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p3-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 4 · branc */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p4-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p4-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p4-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p4-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 5 · materia */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p5-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p5-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p5-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p5-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 6 · nani */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p6-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p6-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p6-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p6-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]},
-    { /* 7 · trofeo catalunya impacta */
+      ]
+    },
+    {
       desc:{es:"Escribe aquí una descripción breve de este proyecto.",ca:"Escriu aquí una descripció breu d'aquest projecte.",en:"Write a short description of this project here."},
       images:[
         {src:"img/proceso/p7-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
         {src:"img/proceso/p7-2.jpg",cap:{ca:"Prototip",es:"Prototipo",en:"Prototype"}},
         {src:"img/proceso/p7-3.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}},
         {src:"img/proceso/p7-4.jpg",cap:{ca:"Resultat",es:"Resultado",en:"Result"}}
-      ]}
+      ]
+    }
   ];
+
+  var WORKSHOPS=[
+    {
+      meta:"[01] / TALLER",
+      title:"Fresadora",
+      sub:"Trabajo manual · 01",
+      desc:{
+        es:"Describe aquí qué estabas fresando, qué material trabajaste y qué pasos seguiste.",
+        ca:"Descriu aquí què estaves fresant, quin material vas treballar i quins passos vas seguir.",
+        en:"Describe here what you were milling, the material used and the steps taken."
+      },
+      images:[
+        {src:"img/proceso/taller1-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}},
+        {src:"img/proceso/taller1-2.jpg",cap:{ca:"Detall",es:"Detalle",en:"Detail"}}
+      ]
+    },
+    {
+      meta:"[02] / TALLER",
+      title:"Soldadura",
+      sub:"Trabajo manual · 02",
+      desc:{
+        es:"Describe aquí el proceso de soldadura, uniones y pruebas realizadas.",
+        ca:"Descriu aquí el procés de soldadura, unions i proves fetes.",
+        en:"Describe here the welding process, joints and tests carried out."
+      },
+      images:[
+        {src:"img/proceso/taller2-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    },
+    {
+      meta:"[03] / TALLER",
+      title:"Talla en madera",
+      sub:"Trabajo manual · 03",
+      desc:{
+        es:"Describe aquí el trabajo con gubia, sujeción y forma obtenida.",
+        ca:"Descriu aquí el treball amb gúbia, subjecció i forma obtinguda.",
+        en:"Describe here the gouge work, clamping and resulting form."
+      },
+      images:[
+        {src:"img/proceso/taller3-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    },
+    {
+      meta:"[04] / TALLER",
+      title:"Termoconformado",
+      sub:"Trabajo manual · 04",
+      desc:{
+        es:"Describe aquí el moldeado con pistola de calor y ajuste de curvaturas.",
+        ca:"Descriu aquí el modelat amb pistola de calor i ajust de corbes.",
+        en:"Describe here heat-gun shaping and curve adjustment."
+      },
+      images:[
+        {src:"img/proceso/taller4-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    },
+    {
+      meta:"[05] / TALLER",
+      title:"Corte de madera",
+      sub:"Trabajo manual · 05",
+      desc:{
+        es:"Describe aquí los cortes, ángulos y preparación de piezas.",
+        ca:"Descriu aquí els talls, angles i preparació de peces.",
+        en:"Describe here the cuts, angles and piece preparation."
+      },
+      images:[
+        {src:"img/proceso/taller5-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    },
+    {
+      meta:"[06] / TALLER",
+      title:"Calado en contrachapado",
+      sub:"Trabajo manual · 06",
+      desc:{
+        es:"Describe aquí el corte con sierra de calar y acabado de cantos.",
+        ca:"Descriu aquí el tall amb serra de calar i acabat de cantells.",
+        en:"Describe here jigsaw cutting and edge finishing."
+      },
+      images:[
+        {src:"img/proceso/taller6-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    },
+    {
+      meta:"[07] / TALLER",
+      title:"Fotografía de producto",
+      sub:"Trabajo manual · 07",
+      desc:{
+        es:"Describe aquí la iluminación, encuadre y presentación final de la pieza.",
+        ca:"Descriu aquí la il·luminació, enquadrament i presentació final de la peça.",
+        en:"Describe here lighting, framing and final presentation of the piece."
+      },
+      images:[
+        {src:"img/proceso/taller7-1.jpg",cap:{ca:"Procés",es:"Proceso",en:"Process"}}
+      ]
+    }
+  ];
+
   var UI={
     ca:{prev:"← Anterior",next:"Següent →",close:"Tancar ×",gal:"Procés i prototipatge"},
     es:{prev:"← Anterior",next:"Siguiente →",close:"Cerrar ×",gal:"Proceso y prototipado"},
@@ -472,6 +559,10 @@ footer a:last-child{text-align:right}
   var dlg=document.getElementById('pv');
   if(!dlg)return;
   var cards=[].slice.call(document.querySelectorAll('#projects a.p'));
+  var wsFigs=[].slice.call(document.querySelectorAll('#workshop .gal figure'));
+  var items=cards.map(function(c,i){return{kind:'project',el:c,data:PROJECTS[i]};})
+    .concat(wsFigs.map(function(f,i){return{kind:'workshop',el:f,data:WORKSHOPS[i]};}));
+
   var el={meta:document.getElementById('pv-meta'),title:document.getElementById('pv-title'),sub:document.getElementById('pv-sub'),
           desc:document.getElementById('pv-desc'),gal:document.getElementById('pv-gal'),scroll:document.getElementById('pv-scroll'),
           prev:document.getElementById('pv-prev'),next:document.getElementById('pv-next'),count:document.getElementById('pv-count'),close:document.getElementById('pv-close')};
@@ -481,32 +572,41 @@ footer a:last-child{text-align:right}
   function pick(o,l){if(!o)return'';if(typeof o==='string')return o;return o[l]||o.es||o.ca||o.en||'';}
   function pad(n){return(n<10?'0':'')+n;}
 
-  function render(i){
-    var l=lang(),card=cards[i],d=PROJECTS[i]||{desc:'',images:[]};
-    current=i;
-    el.meta.textContent=card.querySelector('.meta b').textContent;
-    el.title.textContent=card.querySelector('h3').textContent;
-    el.sub.textContent=card.querySelector('.sub').textContent;
+  function render(idx){
+    var l=lang(),item=items[idx],d=item.data||{desc:'',images:[]};
+    current=idx;
+
+    if(item.kind==='project'){
+      var card=item.el;
+      el.meta.textContent=card.querySelector('.meta b').textContent;
+      el.title.textContent=card.querySelector('h3').textContent;
+      el.sub.textContent=card.querySelector('.sub').textContent;
+    }else{
+      var fig=item.el;
+      el.meta.textContent=d.meta||'[TALLER]';
+      el.title.textContent=d.title||('Taller '+pad(idx+1));
+      el.sub.textContent=d.sub||(fig.querySelector('figcaption')?fig.querySelector('figcaption').textContent:'');
+    }
+
     el.desc.innerHTML='';
     pick(d.desc,l).split(/\n\s*\n/).forEach(function(t){if(!t.trim())return;var p=document.createElement('p');p.textContent=t.trim();el.desc.appendChild(p);});
     el.prev.textContent=UI[l].prev;el.next.textContent=UI[l].next;el.close.textContent=UI[l].close;
-    el.count.textContent=pad(i+1)+' / '+pad(cards.length);
+    el.count.textContent=pad(idx+1)+' / '+pad(items.length);
 
-    /* galería: primero la foto principal, luego las de proceso */
     el.gal.innerHTML='';
-    var main=card.querySelector('.ph img');
+    var main=item.el.querySelector('img');
     if(main){
       var fm=document.createElement('figure');fm.className='pv-main';
-      var im=document.createElement('img');im.src=main.getAttribute('src');im.alt=main.alt;fm.appendChild(im);
+      var im=document.createElement('img');im.src=main.getAttribute('src');im.alt=main.alt||el.title.textContent;fm.appendChild(im);
       el.gal.appendChild(fm);
     }
+
     var head=document.createElement('p');head.className='pv-gh';head.textContent=UI[l].gal;head.hidden=true;el.gal.appendChild(head);
-    var pending=(d.images||[]).length,shown=0;
     (d.images||[]).forEach(function(it){
       var f=document.createElement('figure');
       var img=document.createElement('img');
       img.decoding='async';img.loading='lazy';img.alt=pick(it.cap,l)||el.title.textContent;
-      img.onload=function(){shown++;head.hidden=false;};
+      img.onload=function(){head.hidden=false;};
       img.onerror=function(){f.remove();};
       img.src=it.src;
       f.appendChild(img);
@@ -517,12 +617,14 @@ footer a:last-child{text-align:right}
     el.scroll.scrollTop=0;
   }
 
-  function openAt(i,push){
+  function openAt(idx,push){
     lastFocus=document.activeElement;
-    render(i);
+    render(idx);
     if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden';}
-    var h='#project-'+(i+1);
-    if(push){history.pushState({pv:i},'',h);}else if(location.hash!==h){history.replaceState(history.state,'',h);}
+    if(items[idx]&&items[idx].kind==='project'){
+      var h='#project-'+(idx+1);
+      if(push){history.pushState({pv:idx},'',h);}else if(location.hash!==h){history.replaceState(history.state,'',h);}
+    }
   }
   function closeUI(){
     if(dlg.open)dlg.close();
@@ -531,11 +633,12 @@ footer a:last-child{text-align:right}
   }
   function requestClose(){
     if(history.state&&history.state.pv!==undefined){history.back();}
-    else{closeUI();if(/^#project-\d$/.test(location.hash))history.replaceState(null,'','#projects');}
+    else{closeUI();if(/^#project-\d+$/.test(location.hash))history.replaceState(null,'','#projects');}
   }
-  function go(d){var n=(current+d+cards.length)%cards.length;openAt(n,false);}
+  function go(d){var n=(current+d+items.length)%items.length;openAt(n,false);}
 
   cards.forEach(function(c,i){c.addEventListener('click',function(e){e.preventDefault();openAt(i,true);});});
+  wsFigs.forEach(function(f,i){f.addEventListener('click',function(){openAt(cards.length+i,false);});});
   el.prev.addEventListener('click',function(){go(-1);});
   el.next.addEventListener('click',function(){go(1);});
   el.close.addEventListener('click',requestClose);
@@ -544,11 +647,11 @@ footer a:last-child{text-align:right}
     if(e.key==='ArrowRight'){go(1);}else if(e.key==='ArrowLeft'){go(-1);}
   });
   window.addEventListener('popstate',function(){
-    var m=/^#project-(\d)$/.exec(location.hash);
+    var m=/^#project-(\d+)$/.exec(location.hash);
     if(m&&cards[+m[1]-1]){render(+m[1]-1);if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden';}}
     else closeUI();
   });
-  var m0=/^#project-(\d)$/.exec(location.hash);
+  var m0=/^#project-(\d+)$/.exec(location.hash);
   if(m0&&cards[+m0[1]-1])openAt(+m0[1]-1,false);
 })();
 </script>
